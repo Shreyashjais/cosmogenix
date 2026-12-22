@@ -1,11 +1,12 @@
 import Breadcrumbs from "@/components/general/breadcrumbs";
 import DetailedProductContainer from "@/components/product/detailedProductContainer";
+import RecentlyViewedProducts from "@/components/product/recentlyViewedSection";
+import TrackRecentlyViewed from "@/components/product/trackRecentProducts";
+
 import { getProductByHandle } from "@/lib/shopify/products";
 import { mapShopifyProductDetails } from "@/lib/shopify/shopifyProductsMapper";
 import { FRONTEND_URL } from "@/utils/endpoints";
 import { Metadata } from "next";
-
-
 import { notFound } from "next/navigation";
 
 interface PageProps {
@@ -13,13 +14,13 @@ interface PageProps {
     slug: string;
   }>;
 }
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const shopifyProduct =
-    await getProductByHandle(slug);
+  const shopifyProduct = await getProductByHandle(slug);
 
   if (!shopifyProduct) {
     return {
@@ -27,8 +28,7 @@ export async function generateMetadata({
     };
   }
 
-  const product =
-    mapShopifyProductDetails(shopifyProduct);
+  const product = mapShopifyProductDetails(shopifyProduct);
 
   return {
     metadataBase: new URL(FRONTEND_URL),
@@ -58,19 +58,12 @@ export async function generateMetadata({
 
     openGraph: {
       title: `${product.title} | Cosmogenix Luxury Skincare`,
-
       description:
-        product.description ||
-        `Explore ${product.title} by Cosmogenix.`,
-
+        product.description || `Explore ${product.title} by Cosmogenix.`,
       url: `${FRONTEND_URL}/products/${product.slug}`,
-
       siteName: "Cosmogenix",
-
       type: "website",
-
       locale: "en_US",
-
       images: [
         {
           url: product.thumbnail,
@@ -83,13 +76,9 @@ export async function generateMetadata({
 
     twitter: {
       card: "summary_large_image",
-
       title: `${product.title} | Cosmogenix`,
-
       description:
-        product.description ||
-        `Shop ${product.title} from Cosmogenix.`,
-
+        product.description || `Shop ${product.title} from Cosmogenix.`,
       images: [product.thumbnail],
     },
 
@@ -99,20 +88,17 @@ export async function generateMetadata({
     },
   };
 }
-export default async function Page({
-  params,
-}: PageProps) {
+
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
 
-  const shopifyProduct =
-    await getProductByHandle(slug);
+  const shopifyProduct = await getProductByHandle(slug);
 
   if (!shopifyProduct) {
     notFound();
   }
 
-  const product =
-    mapShopifyProductDetails(shopifyProduct);
+  const product = mapShopifyProductDetails(shopifyProduct);
 
   const breadcrumbItems = [
     {
@@ -128,13 +114,18 @@ export default async function Page({
       href: `/products/${product.slug}`,
     },
   ];
- 
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6">
+     <>
+    <div className="max-w-7xl mx-auto px-4 py-6 my-10">
+      <TrackRecentlyViewed product={product} />
+
       <Breadcrumbs items={breadcrumbItems} />
-      <DetailedProductContainer
-        product={product}
-      />
+
+      <DetailedProductContainer product={product} />
     </div>
+
+    <RecentlyViewedProducts />
+  </>
   );
 }

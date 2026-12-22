@@ -12,9 +12,7 @@ function AboutStats() {
               className={`
                 relative flex flex-col items-center justify-center text-center
                 px-3 sm:px-6
-                ${index % 2 === 0 ? "border-r border-[#eadfda] md:border-r-0" : ""}
-                ${index < 2 ? "border-b border-[#eadfda] pb-8 md:border-b-0 md:pb-0" : "pt-2 md:pt-0"}
-                ${index !== 0 && index !== 2 ? "md:border-l md:border-[#eadfda]" : ""}
+               
               `}
             >
               <h3 className="font-header text-3xl font-semibold tracking-tight text-[#2d2d2d] sm:text-4xl lg:text-5xl">

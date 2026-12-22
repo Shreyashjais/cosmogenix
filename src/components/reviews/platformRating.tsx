@@ -77,7 +77,7 @@ function PlatformRating() {
               <p className="text-[#77716e] text-sm leading-7 mt-4 flex-1">
                 {platform.description}
               </p>
-              <div className="mt-7 pt-5 border-t border-[#f0eae6]">
+              <div className="mt-2 pt-5 ">
                 <Link
                   href={platform.reviewUrl}
                   target="_blank"

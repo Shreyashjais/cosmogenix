@@ -18,6 +18,7 @@ export interface Product {
   small_description?: string;
 
   slug: string;
+  description?:string;
 
   category?: string;
 

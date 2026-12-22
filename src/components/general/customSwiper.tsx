@@ -11,19 +11,41 @@ import "swiper/css";
 interface CustomSwiperProps {
   children: React.ReactNode;
   onSwiperReady?: (swiper: SwiperType) => void;
+  onSwipeAvailabilityChange?: (canSwipe: boolean) => void;
 }
 
 const CustomSwiper: React.FC<CustomSwiperProps> = ({
   children,
   onSwiperReady,
+  onSwipeAvailabilityChange,
 }) => {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
 
   useEffect(() => {
-    if (swiper && onSwiperReady) {
-      onSwiperReady(swiper);
-    }
-  }, [swiper, onSwiperReady]);
+    if (!swiper) return;
+
+    const updateSwipeAvailability = () => {
+      onSwipeAvailabilityChange?.(!swiper.isLocked);
+    };
+
+    onSwiperReady?.(swiper);
+
+    updateSwipeAvailability();
+
+    swiper.on("lock", updateSwipeAvailability);
+    swiper.on("unlock", updateSwipeAvailability);
+    swiper.on("resize", updateSwipeAvailability);
+    swiper.on("breakpoint", updateSwipeAvailability);
+    swiper.on("slidesUpdated", updateSwipeAvailability);
+
+    return () => {
+      swiper.off("lock", updateSwipeAvailability);
+      swiper.off("unlock", updateSwipeAvailability);
+      swiper.off("resize", updateSwipeAvailability);
+      swiper.off("breakpoint", updateSwipeAvailability);
+      swiper.off("slidesUpdated", updateSwipeAvailability);
+    };
+  }, [swiper, onSwiperReady, onSwipeAvailabilityChange]);
 
   return (
     <div className="w-full">
@@ -32,6 +54,7 @@ const CustomSwiper: React.FC<CustomSwiperProps> = ({
         onSwiper={setSwiper}
         freeMode
         loop
+        watchOverflow
         centeredSlidesBounds
         grabCursor
         slidesPerView={1}

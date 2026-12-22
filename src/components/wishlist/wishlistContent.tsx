@@ -35,10 +35,9 @@ export default function WishlistContent() {
           You haven&apos;t saved any products yet. Explore our collection
           and add your favourites to your wishlist.
         </p>
-
         <Link
           href="/products"
-          className="mt-7 inline-flex items-center justify-center rounded-full bg-[#b86b78] text-white px-7 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#a75b68] transition-colors duration-200"
+          className="mt-7 inline-flex items-center justify-center rounded-full bg-[#b86b78] text-white px-7 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#a75b68] transition-all active:scale-95 duration-200"
         >
           Explore Products
         </Link>
