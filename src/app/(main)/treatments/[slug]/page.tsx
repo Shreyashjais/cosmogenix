@@ -45,7 +45,7 @@ export async function generateMetadata({
     ],
 
     alternates: {
-      canonical: `${FRONTEND_URL}/services/${service.slug}`,
+      canonical: `${FRONTEND_URL}/treatments/${service.slug}`,
     },
 
     openGraph: {
@@ -53,7 +53,7 @@ export async function generateMetadata({
 
       description:
         service.shortDescription,
-      url: `${FRONTEND_URL}/services/${service.slug}`,
+      url: `${FRONTEND_URL}/treatments/${service.slug}`,
       siteName: "Cosmogenix",
       type: "website",
       locale: "en_US",
@@ -100,10 +100,10 @@ export default async function Page({
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
+    { label: "Treatments", href: "/treatments" },
     {
       label: service.title,
-      href: `/services/${service.slug}`,
+      href: `/treatments/${service.slug}`,
     },
   ];
 

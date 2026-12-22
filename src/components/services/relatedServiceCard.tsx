@@ -11,7 +11,7 @@ function RelatedServiceCard({
   service,
 }: Props) {
   return (
-    <Link href={`/services/${service.slug}`}>
+    <Link href={`/treatments/${service.slug}`}>
       <article
         className="
           group

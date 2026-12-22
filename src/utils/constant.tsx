@@ -28,8 +28,8 @@ export const menuLinks = [
     href: "/products",
   },
   {
-    label: "SERVICES",
-    href: "/services",
+    label: "TREATMENTS",
+    href: "/treatments",
   },
   {
     label: "REVIEWS",
@@ -97,7 +97,7 @@ export const footerLinks = [
     title: "Quick Links",
     links: [
       { label: "Products", href: "/products" },
-      { label: "Services", href: "/services" },
+      { label: "Treatments", href: "/treatments" },
       { label: "Stories", href: "/stories" },
       { label: "Gallery", href: "/gallery" },
     ],
@@ -173,7 +173,7 @@ export const aboutStats = [
 ];
 
 export const founderData = {
-  image: "/assets/doctor/doctor.avif",
+  image: "/assets/doctor/doctor.png",
 
   name: "Dr. Karan Nagar",
 

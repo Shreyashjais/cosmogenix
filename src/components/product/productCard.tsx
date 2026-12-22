@@ -77,12 +77,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           width={300}
           height={400}
           loading="lazy"
-          className="w-full h-[320px] lg:h-[380px] object-cover transition-transform duration-500 group-hover:scale-115"
+          className="w-full h-80 lg:h-95 object-cover transition-transform duration-500 group-hover:scale-115"
         />
-        <div className="absolute cursor-pointer bottom-5 left-5 right-5 flex items-center gap-3 z-10">
+        <div className="absolute cursor-pointer bottom-5 sm:left-5 sm:right-5 left-3 right-3 flex items-center gap-3 z-10">
           <div
             onClick={inStock ? handleAddToCart : undefined}
-            className={`flex-1 rounded-full flex items-center justify-between pl-5 pr-3 py-2.5 shadow-sm transition-all duration-200 ${
+            className={`flex-1 rounded-full flex items-center justify-between pl-3 sm:pl-5 pr-3 py-2.5 shadow-sm transition-all duration-200 ${
               inStock
                 ? "bg-white cursor-pointer"
                 : "bg-gray-100 cursor-not-allowed opacity-90"
@@ -94,7 +94,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 e.stopPropagation();
                 handleAddToCart();
               }}
-              className="text-sm font-bold uppercase font-header text-[#2d2d2d] cursor-pointer tracking-wide "
+              className="sm:text-sm text-xs font-bold uppercase font-header text-[#2d2d2d] cursor-pointer tracking-wide "
             >
               {inStock ? "Buy" : "Sold Out"}
             </button>
@@ -125,7 +125,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </div>
       <div className="mt-5 px-3 pb-4 flex flex-col flex-1">
         <div className="flex justify-between items-start gap-3 mb-2">
-          <h3 className="text-lg font-header font-semibold text-gray-900 leading-snug line-clamp-1">
+          <h3 className="text-sm sm:text-lg font-header font-bold text-gray-900 leading-snug line-clamp-1">
             {title}
           </h3>
         </div>

@@ -50,7 +50,6 @@ export default function Navbar() {
         </div>
 
         <div className="hidden xl:flex items-center gap-5 text-gray-700 ">
-     
           <Link href="/cart" className="group cursor-pointer relative">
             <MdOutlineShoppingCart className="text-2xl text-brand transition" />
 
@@ -60,9 +59,6 @@ export default function Navbar() {
               </span>
             )}
           </Link>
-        
-        
-       
         </div>
         <div className="flex gap-4 items-center xl:hidden">
           <Link

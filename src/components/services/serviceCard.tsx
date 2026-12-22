@@ -34,7 +34,7 @@ export default function ServiceCard({
 
   return (
     <Link
-      href={`/services/${service.slug}`}
+      href={`/treatments/${service.slug}`}
       className="group block h-full"
     >
       <div

@@ -27,7 +27,7 @@ async function LandingPage() {
       <CircularInfo />
       <ProductGridSection title="New Launches" products={products} />
       <section className="max-w-7xl mx-auto px-4 my-20">
-        <WhyChooseCosmogenix />
+        <WhyChooseCosmogenix/>
       </section>
       <section className="max-w-7xl mx-auto px-4 my-20">
         <ServicesSwiperSection

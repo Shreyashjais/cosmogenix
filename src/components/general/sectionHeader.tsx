@@ -1,4 +1,6 @@
+
 "use client";
+
 import React from "react";
 
 interface SectionHeaderProps {
@@ -10,22 +12,24 @@ interface SectionHeaderProps {
 const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
   alignLeft = false,
-  subtitle
+  subtitle,
 }) => {
   return (
     <div
-      className={`flex flex-col my-2 lg:my-5  justify-between px-3 ${
+      className={`flex flex-col my-2 lg:my-3 px-3 ${
         alignLeft ? "items-start text-left" : "items-center text-center"
       }`}
     >
-      <div className="relative w-full max-w-3xl flex flex-col gap-3 items-center justify-center">
-        <div className="font-header text-2xl sm:text-3xl md:text-5xl font-semibold text-[#2d2d2d]">
+      <div className="w-full max-w-3xl flex flex-col gap-2">
+        <h2 className="font-header text-2xl sm:text-3xl md:text-4xl font-semibold text-[#2d2d2d]">
           {title}
-        </div>
-        <div className=" text-md sm:text-lg md:text-xl   text-[#2d2d2d]">
-          {subtitle}
-        </div>
+        </h2>
 
+        {subtitle && (
+          <p className="text-sm sm:text-lg md:text-xl text-[#2d2d2d]">
+            {subtitle}
+          </p>
+        )}
       </div>
     </div>
   );

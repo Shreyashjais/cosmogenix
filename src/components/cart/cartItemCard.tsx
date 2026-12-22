@@ -44,8 +44,8 @@ export default function CartItemCard({ item }: Props) {
             {item.title}
           </h3>
           {!item.inStock && (
-    <div
-      className="
+            <div
+              className="
         inline-flex
         items-center
         rounded-full
@@ -58,14 +58,11 @@ export default function CartItemCard({ item }: Props) {
         tracking-wide
         text-brand
       "
-    >
-      Currently Unavailable
-    </div>
-  )}
-
-          <div className="flex items-center gap-2">
-         
-          </div>
+            >
+              Currently Unavailable
+            </div>
+          )}
+          <div className="flex items-center gap-2"></div>
         </div>
         <div className="flex items-end justify-between mt-4 md:mt-0">
           <div className="space-y-1">
@@ -73,12 +70,11 @@ export default function CartItemCard({ item }: Props) {
               <p className="text-xl font-bold text-[#2D2D2D]">
                 {formatCurrency(item.price_after_discount)}
               </p>
-            
             </div>
           </div>
           <div className="flex items-center bg-[#F3EBE5]/50 border border-[#E8DED6] rounded-xl px-1 py-1 ">
             <button
-            disabled={!item.inStock}
+              disabled={!item.inStock}
               onClick={() => updateQuantity(item.id, "decrease")}
               className={`w-8 h-8 flex items-center justify-center font-bold transition-colors ${
                 item.inStock
@@ -88,11 +84,11 @@ export default function CartItemCard({ item }: Props) {
             >
               −
             </button>
-            <span className="font-bold text-sm min-w-[24px] text-center text-[#2D2D2D]">
+            <span className="font-bold text-sm min-w-6 text-center text-[#2D2D2D]">
               {item.quantity}
             </span>
             <button
-             disabled={!item.inStock}
+              disabled={!item.inStock}
               onClick={() => updateQuantity(item.id, "increase")}
               className={`w-8 h-8 flex items-center justify-center font-bold transition-colors ${
                 item.inStock

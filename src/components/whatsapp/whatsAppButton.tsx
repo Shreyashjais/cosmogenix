@@ -3,7 +3,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 const WHATSAPP_NUMBER = "8957348010";
 
 const message = encodeURIComponent(
-  "Hi, I’m interested in your services"
+  "Hi, I’m interested in your treatments"
 );
 
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;

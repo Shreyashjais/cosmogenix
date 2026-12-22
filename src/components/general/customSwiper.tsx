@@ -1,40 +1,61 @@
+
 "use client";
 
+import React, { useState, useEffect } from "react";
 import { Swiper } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { FreeMode } from "swiper/modules";
+
 import "swiper/css";
-import React from "react";
 
 interface CustomSwiperProps {
   children: React.ReactNode;
+  onSwiperReady?: (swiper: SwiperType) => void;
 }
 
-const CustomSwiper: React.FC<CustomSwiperProps> = ({ children }) => {
+const CustomSwiper: React.FC<CustomSwiperProps> = ({
+  children,
+  onSwiperReady,
+}) => {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+
+  useEffect(() => {
+    if (swiper && onSwiperReady) {
+      onSwiperReady(swiper);
+    }
+  }, [swiper, onSwiperReady]);
+
   return (
-    <Swiper
-      modules={[FreeMode]}
-      freeMode={true}
-      // centeredSlides={true}
-      loop={true}
-      centeredSlidesBounds={true}
-      // slidesPerGroup={3}
-      grabCursor={true}
-      slidesPerView={"auto"}
-      spaceBetween={20}
-      pagination={{ clickable: false }}
-      navigation={false}
-      scrollbar={false}
-      style={{ padding: "20px 0" }}
-      breakpoints={{
-        320: { slidesPerView: 1 },
-        640: { slidesPerView: 2 },
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
-       
-      }}
-    >
-      {children}
-    </Swiper>
+    <div className="w-full">
+      <Swiper
+        modules={[FreeMode]}
+        onSwiper={setSwiper}
+        freeMode
+        loop
+        centeredSlidesBounds
+        grabCursor
+        slidesPerView={1}
+        spaceBetween={12}
+        scrollbar={false}
+        style={{ padding: "20px 0" }}
+        breakpoints={{
+          640: {
+            slidesPerView: 2,
+            spaceBetween: 16,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+          },
+        }}
+      >
+        {children}
+      </Swiper>
+    </div>
   );
 };
 

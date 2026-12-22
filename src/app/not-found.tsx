@@ -47,9 +47,9 @@ export default function NotFound() {
                 text-[#6E6962]
               "
             >
-              The page you&apos;re looking for may have been moved, renamed,
-              or is no longer available. Let&apos;s guide you back to expert
-              care, trusted treatments, and your Cosmogenix experience.
+              The page you&apos;re looking for may have been moved, renamed, or
+              is no longer available. Let&apos;s guide you back to expert care,
+              trusted treatments, and your Cosmogenix experience.
             </p>
 
             <div className="mt-12 flex flex-col md:flex-row  items-center gap-5">
@@ -77,11 +77,10 @@ export default function NotFound() {
                 "
               >
                 Return Home
-               
               </Link>
 
               <Link
-                href="/services"
+                href="/treatments"
                 className="
                  inline-flex
   items-center

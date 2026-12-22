@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Explore advanced skin, hair, and aesthetic treatments at Cosmogenix by Dr. Karan Nagar in Greater Noida. Discover personalized care, science-backed procedures, and luxury clinical experiences designed for modern beauty and confidence.",
 
   keywords: [
-    "Cosmogenix services",
+    "Cosmogenix treatments",
     "skin treatments Greater Noida",
     "hair treatments Greater Noida",
     "laser treatments",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: `${FRONTEND_URL}/services`,
+    canonical: `${FRONTEND_URL}/treatments`,
   },
 
   openGraph: {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     description:
       "Discover premium skin, hair, laser, and aesthetic treatments at Cosmogenix — where advanced care meets refined clinical luxury.",
 
-    url: `${FRONTEND_URL}/services`,
+    url: `${FRONTEND_URL}/treatments`,
 
     siteName: "Cosmogenix",
 
@@ -78,8 +78,8 @@ function page() {
   return (
     <div>
       <ServiceListing
-        title="Services"
-        href="/services"
+        title="Treatments"
+        href="/treatments"
         searchPlaceholder="Search for skin, hair and laser treatments..."
       />
       <div className="max-w-7xl mx-auto">
