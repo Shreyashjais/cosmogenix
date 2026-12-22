@@ -49,10 +49,7 @@ const PriceRangeSelector = ({
   return (
     <div className="space-y-4 mt-4">
       <div className="relative h-6 flex items-center">
-        {/* Background track */}
         <div className="absolute inset-x-0 h-2 bg-gray-200 rounded-full" />
-
-        {/* Selected price range */}
         <div
           className="absolute h-2 bg-[#b86b78] rounded-full"
           style={{
@@ -60,8 +57,6 @@ const PriceRangeSelector = ({
             width: `${selectedWidth}%`,
           }}
         />
-
-        {/* Minimum price */}
         <input
           type="range"
           min={minLimit}
@@ -74,7 +69,6 @@ const PriceRangeSelector = ({
           style={{ zIndex: minPrice > maxLimit - 200 ? 5 : 3 }}
         />
 
-        {/* Maximum price */}
         <input
           type="range"
           min={minLimit}

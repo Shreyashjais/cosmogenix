@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   usePathname,
-  useRouter,
   useSearchParams,
 } from "next/navigation";
 
@@ -120,7 +119,7 @@ function ProductListing({
     [filters.maxPrice, updateFilter]
   );
 
-  // Maximum price handler
+
   const handleMaxPriceChange = useCallback(
     (value: number) => {
       updateFilter({
@@ -133,9 +132,9 @@ function ProductListing({
     [filters.minPrice, updateFilter]
   );
 
-  // Reset all filters
+
   const handleClearAll = useCallback(() => {
-   setFilters({
+  setFilters({
   minPrice: DEFAULT_MIN_PRICE,
   maxPrice: DEFAULT_MAX_PRICE,
   inStockOnly: false,
@@ -175,8 +174,6 @@ function ProductListing({
       } else {
         params.set("maxPrice", String(maxPrice));
       }
-
-      // Stock availability
       if (inStockOnly) {
         params.delete("inStock");
       } else {
@@ -204,8 +201,6 @@ function ProductListing({
     inStockOnly,
     pathname,
   ]);
-
-  // Frontend product filtering
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const price = Number(
@@ -245,14 +240,12 @@ function ProductListing({
       <div className="my-3 font-header text-[#2d2d2d] uppercase tracking-wide text-sm md:text-base">
         {description}
       </div>
-
       <div className="my-4 lg:my-10">
-        {/* Mobile filter button */}
         <div className="flex justify-end mb-4 lg:hidden">
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="flex items-center gap-2 border border-[#e8dfd7] bg-[#fbf6f1] rounded-lg px-4 py-2 text-sm text-[#2d2d2d] font-medium"
+            className="flex items-center gap-2 border cursor-pointer border-[#e8dfd7] bg-[#fbf6f1] rounded-lg px-4 py-2 text-sm text-[#2d2d2d] font-medium"
           >
             <BsFilterLeft size={20} />
             Filters
@@ -260,12 +253,9 @@ function ProductListing({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
-          {/* Desktop filters */}
           <aside className="hidden lg:block lg:col-span-1">
             <FilterSection {...filterProps} />
           </aside>
-
-          {/* Product listing */}
           <div className="col-span-1 lg:col-span-3 flex flex-col gap-6">
             {filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
@@ -289,7 +279,7 @@ function ProductListing({
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  className="mt-4 text-sm font-semibold text-brand hover:opacity-70"
+                  className="mt-4 text-sm font-semibold cursor-pointer text-brand hover:opacity-70"
                 >
                   Clear Filters
                 </button>
@@ -298,8 +288,6 @@ function ProductListing({
           </div>
         </div>
       </div>
-
-      {/* Mobile filter drawer */}
       <div className="lg:hidden">
         <FilterDrawer
           open={isDrawerOpen}
