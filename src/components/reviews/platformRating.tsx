@@ -4,7 +4,6 @@ import { FaGoogle } from "react-icons/fa";
 import { RiMedicineBottleLine } from "react-icons/ri";
 import { MdHealthAndSafety } from "react-icons/md";
 import { IoStar } from "react-icons/io5";
-import { HiArrowUpRight } from "react-icons/hi2";
 import { platformRatings } from "@/utils/constant";
 
 const iconMap = {

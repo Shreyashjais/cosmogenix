@@ -14,7 +14,7 @@ function QuantitySelector({ qty, setQty }: Props) {
       >
         -
       </button>
-      <span className="min-w-[20px] text-center font-medium">{qty}</span>
+      <span className="min-w-5 text-center font-medium">{qty}</span>
       <button
         className="cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 active:scale-90 transition-all"
         onClick={() => setQty((prev) => prev + 1)}
