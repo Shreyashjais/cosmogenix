@@ -60,5 +60,9 @@ export async function shopifyFetch<T>(
     throw new Error("Shopify GraphQL Error");
   }
 
+  if (!result.data) {
+    throw new Error("Shopify API returned no data");
+  }
+
   return result.data as T;
 }

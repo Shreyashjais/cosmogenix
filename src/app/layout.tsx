@@ -1,14 +1,14 @@
 
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Cinzel, Allura } from "next/font/google";
 
 import "./globals.css";
 
 import TopLoader from "@/components/general/topLoader";
-import WhatsAppButton from "@/components/whatsapp/whatsAppButton";
 import ReactQueryProvider from "@/providers/reactQueryProvider";
-
-export const dynamic = "force-dynamic";
+import WhatsAppButton from "@/components/whatsapp/whatsAppButton";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
