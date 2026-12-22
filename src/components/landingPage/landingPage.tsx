@@ -11,6 +11,7 @@ import { servicesData } from "@/utils/constant";
 import ServicesSwiperSection from "./serviceSwiper";
 import PlatformRating from "../reviews/platformRating";
 import SectionHeader from "../general/sectionHeader";
+import CategoryMarquee from "./categoriesMarquee";
 
 async function LandingPage() {
   const shopifyProducts = await getProducts();
@@ -44,6 +45,9 @@ async function LandingPage() {
       <section className="max-w-6xl mx-auto px-4 my-20 mt-10">
       <SectionHeader title="LOVED BY THOUSANDS" />
         <PlatformRating/>
+      </section>
+      <section className=" mx-auto px-4 my-20 mt-10">
+      <CategoryMarquee/>
       </section>
       <section className="max-w-6xl mx-auto px-4 my-20 mt-10">
         <AppointmentCTA />

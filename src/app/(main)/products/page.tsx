@@ -80,6 +80,9 @@ export default async function Page() {
   const shopifyProducts = await getProducts();
 
   const products = shopifyProducts.map(mapShopifyProduct);
+
+
+  console.log(products, "printing product")
   
 
   return (

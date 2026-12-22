@@ -225,3 +225,38 @@ textarea:-webkit-autofill {
 .price-range-input:active::-moz-range-thumb {
   cursor: grabbing;
 }
+
+
+/*Marquee*/
+
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: category-scroll 40s linear infinite;
+}
+
+.category-marquee-group {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem; /* keeps the loop seamless */
+}
+
+.category-marquee:hover .category-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes category-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee {
+    overflow-x: auto;
+  }
+  .category-marquee-track {
+    animation: none;
+  }
+}
+
