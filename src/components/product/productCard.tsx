@@ -122,8 +122,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </button>
           </div>
         </div>
-
-        {/* Product Image */}
         <Image
           src={thumbnail}
           alt={title}
@@ -132,8 +130,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           loading="lazy"
           className="w-full h-80 lg:h-95 object-cover transition-transform duration-500 group-hover:scale-115"
         />
-
-        {/* Add to Cart */}
         <div className="absolute cursor-pointer bottom-5 sm:left-5 sm:right-5 left-3 right-3 flex items-center gap-3 z-10">
           <div
             onClick={inStock ? handleAddToCart : undefined}
@@ -178,8 +174,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </button>
         </div>
       </div>
-
-      {/* Product Information */}
       <div className="mt-5 px-3 pb-4 flex flex-col flex-1">
         <div className="flex justify-between items-start gap-3 mb-2">
           <h3 className="text-sm sm:text-lg font-header font-bold text-gray-900 leading-snug line-clamp-1">
